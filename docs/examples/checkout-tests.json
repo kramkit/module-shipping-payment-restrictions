@@ -1,0 +1,37 @@
+{
+    "cases": [
+        {
+            "name": "Cash on delivery below the ceiling",
+            "scenario": {
+                "store_id": 1,
+                "discounted": 249.99,
+                "payment_codes": "banktransfer, cashondelivery"
+            },
+            "expect": {
+                "payment": ["banktransfer", "cashondelivery"]
+            }
+        },
+        {
+            "name": "Cash on delivery at the ceiling",
+            "scenario": {
+                "store_id": 1,
+                "discounted": 250,
+                "shipping": "flatrate_flatrate",
+                "shipping_codes": "flatrate_flatrate, freeshipping_freeshipping",
+                "payment_codes": "banktransfer, cashondelivery",
+                "shipping_totals": {
+                    "flatrate_flatrate": {"shipping_cost": 10, "grand_total": 260},
+                    "freeshipping_freeshipping": {"shipping_cost": 0, "grand_total": 250}
+                }
+            },
+            "expect": {
+                "payment": ["banktransfer"],
+                "shipping": ["flatrate_flatrate", "freeshipping_freeshipping"],
+                "pairs": {
+                    "flatrate_flatrate": ["banktransfer"],
+                    "freeshipping_freeshipping": ["banktransfer"]
+                }
+            }
+        }
+    ]
+}

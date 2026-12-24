@@ -1,0 +1,16 @@
+<?php
+/** @var \KramKit\ShippingPaymentRestrictions\Block\Checkout\Notices $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$messages = $block->getMessages();
+?>
+<?php if ($block->hasRateErrors()): ?>
+    <span class="kramkit-rate-guard" hidden></span>
+<?php endif; ?>
+<?php if ($messages !== null): ?>
+    <div class="kramkit-restriction-notices" role="status" aria-live="polite" aria-atomic="true"
+         data-mage-init="<?= $escaper->escapeHtmlAttr($block->getNoticeInit()) ?>">
+        <?php foreach ($messages as $message): ?>
+            <div class="message notice"><div dir="auto"><?= $escaper->escapeHtml($message) ?></div></div>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>

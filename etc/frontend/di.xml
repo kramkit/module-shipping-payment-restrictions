@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\Block\QuoteShortcutButtons">
+        <plugin name="kramkit_restrictions_express_cart_shortcuts" type="KramKit\ShippingPaymentRestrictions\Plugin\ExpressCartShortcuts"/>
+    </type>
+    <type name="Magento\PaymentServicesPaypal\Block\SmartButtonsCart">
+        <plugin name="kramkit_restrictions_cart_wallets" type="KramKit\ShippingPaymentRestrictions\Plugin\CartWallets"/>
+    </type>
+    <type name="PayPal\Braintree\Block\ApplePay\Shortcut\Button">
+        <plugin name="kramkit_restrictions_cart_wallets" type="KramKit\ShippingPaymentRestrictions\Plugin\CartWallets"/>
+    </type>
+    <type name="PayPal\Braintree\Block\GooglePay\Shortcut\Button">
+        <plugin name="kramkit_restrictions_cart_wallets" type="KramKit\ShippingPaymentRestrictions\Plugin\CartWallets"/>
+    </type>
+    <type name="PayPal\Braintree\Block\Paypal\Button">
+        <plugin name="kramkit_restrictions_cart_wallets" type="KramKit\ShippingPaymentRestrictions\Plugin\CartWallets"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote">
+        <plugin name="kramkit_restrictions_address_change" type="KramKit\ShippingPaymentRestrictions\Plugin\EditedAddress"/>
+    </type>
+    <type name="Hyva\Checkout\Model\Form\EntityFormSaveService\EavAttributeShippingAddress">
+        <plugin name="kramkit_restrictions_address_form" type="KramKit\ShippingPaymentRestrictions\Plugin\HyvaShipping"/>
+    </type>
+    <type name="Hyva\Checkout\Magewire\Checkout\Shipping\MethodList">
+        <plugin name="kramkit_restrictions_method_list" type="KramKit\ShippingPaymentRestrictions\Plugin\HyvaShipping"/>
+    </type>
+    <type name="KramKit\ShippingPaymentRestrictions\Plugin\HyvaShipping">
+        <arguments>
+            <argument name="session" xsi:type="object">Magento\Checkout\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\PaymentServicesPaypal\Controller\Order\Create">
+        <plugin name="kramkit_restrictions_legacy_order" type="KramKit\ShippingPaymentRestrictions\Plugin\PaymentServicesLegacyOrder"/>
+    </type>
+</config>

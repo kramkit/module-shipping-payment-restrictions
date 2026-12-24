@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="kramkit_restrictions" translate="label" sortOrder="380" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>KramKit Shipping and Payment Restrictions</label>
+            <tab>sales</tab>
+            <resource>KramKit_ShippingPaymentRestrictions::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Checkout availability</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enforce active rules</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Manage rules under Marketing → Promotions → Shipping and Payment Restrictions. Disabling enforcement keeps the rules and their history.</comment>
+                </field>
+                <field id="shipping_message" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Default delivery restriction message</label>
+                </field>
+                <field id="payment_message" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Default payment restriction message</label>
+                </field>
+                <field id="no_delivery" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>One message when all delivery options are blocked</label>
+                    <comment>Leave blank to keep each rule's display setting.</comment>
+                </field>
+                <field id="algorithm" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Inventory source selection algorithm</label>
+                    <source_model>KramKit\ShippingPaymentRestrictions\Model\Config\Algorithms</source_model>
+                    <comment>Used only for source conditions. Priority runs locally. Other algorithms can use external address or distance providers.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

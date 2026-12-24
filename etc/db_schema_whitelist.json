@@ -1,0 +1,39 @@
+{
+    "kramkit_restriction_rule": {
+        "column": {
+            "id": true,
+            "revision": true,
+            "name": true,
+            "status": true,
+            "priority": true,
+            "type": true,
+            "definition": true,
+            "admin_id": true,
+            "updated_at": true
+        },
+        "index": {
+            "KRAMKIT_RESTRICTION_RULE_PRIORITY_ID": true,
+            "KRAMKIT_RESTRICTION_RULE_STATUS_PRIORITY_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_restriction_rule_history": {
+        "column": {
+            "id": true,
+            "revision": true,
+            "name": true,
+            "status": true,
+            "priority": true,
+            "type": true,
+            "definition": true,
+            "admin_id": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_RESTRICTION_RULE_HISTORY_ID_KRAMKIT_RESTRICTION_RULE_ID": true
+        }
+    }
+}
