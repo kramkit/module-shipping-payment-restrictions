@@ -1,0 +1,18 @@
+{
+    "name": "Limit cash on delivery by order value",
+    "status": "preview",
+    "type": "payment",
+    "priority": 50,
+    "action": "block",
+    "methods": "cashondelivery",
+    "message": "Please choose another payment method for this order.",
+    "match": "all",
+    "groups": [
+        {
+            "match": "all",
+            "conditions": [
+                {"field": "discounted", "operator": "gte", "value": "250"}
+            ]
+        }
+    ]
+}

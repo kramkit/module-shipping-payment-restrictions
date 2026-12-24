@@ -1,0 +1,16 @@
+{
+    "store_id": 1,
+    "now": "2026-12-24 14:15",
+    "customer_group": "0",
+    "virtual": "no",
+    "country": "US",
+    "postcode": "99501",
+    "subtotal": 280,
+    "discounted": 250,
+    "weight": 9,
+    "qty": 2,
+    "sku": "DESK-A, CHAIR-B",
+    "shipping": "flatrate_flatrate",
+    "shipping_codes": "flatrate_flatrate, freeshipping_freeshipping",
+    "payment_codes": "banktransfer, cashondelivery"
+}

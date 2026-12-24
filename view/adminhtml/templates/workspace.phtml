@@ -1,0 +1,7 @@
+<?php
+/** @var \KramKit\ShippingPaymentRestrictions\Block\Adminhtml\Workspace $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<div class="kk-restrictions" data-mage-init="<?= $escaper->escapeHtmlAttr($block->settings()) ?>">
+    <p role="status"><?= $escaper->escapeHtml(__('Loading checkout rules…')) ?></p>
+</div>

@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Quote\Model\Quote\Address\Total\Shipping">
+        <plugin name="kramkit_preserve_rate_price" type="KramKit\ShippingPaymentRestrictions\Plugin\Rates"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Address">
+        <plugin name="kramkit_restrict_rates" type="KramKit\ShippingPaymentRestrictions\Plugin\Rates" sortOrder="10"/>
+    </type>
+    <type name="Magento\Checkout\Model\ShippingInformationManagement">
+        <plugin name="kramkit_restrict_shipping_information" type="KramKit\ShippingPaymentRestrictions\Plugin\ShippingSelection"/>
+    </type>
+    <type name="Magento\Quote\Model\ShippingMethodManagement">
+        <plugin name="kramkit_restrict_shipping_selection" type="KramKit\ShippingPaymentRestrictions\Plugin\ShippingSelection"/>
+    </type>
+    <type name="Magento\Checkout\Model\TotalsInformationManagement">
+        <plugin name="kramkit_restrict_cart_totals" type="KramKit\ShippingPaymentRestrictions\Plugin\ShippingSelection"/>
+    </type>
+    <type name="Magento\Quote\Model\ResourceModel\Quote\Address">
+        <plugin name="kramkit_check_estimate_selection" type="KramKit\ShippingPaymentRestrictions\Plugin\ShippingSelection"/>
+    </type>
+    <type name="Magento\Quote\Model\ResourceModel\Quote">
+        <plugin name="kramkit_check_shipping_selection" type="KramKit\ShippingPaymentRestrictions\Plugin\ShippingSelection"/>
+    </type>
+    <type name="Magento\Payment\Model\MethodList">
+        <plugin name="kramkit_restrict_payment_list" type="KramKit\ShippingPaymentRestrictions\Plugin\Payments" sortOrder="10"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Payment">
+        <plugin name="kramkit_restrict_payment_selection" type="KramKit\ShippingPaymentRestrictions\Plugin\Payments"/>
+    </type>
+    <type name="KramKit\Checkout\Model\Payment">
+        <plugin name="kramkit_restrict_hosted_checkout" type="KramKit\ShippingPaymentRestrictions\Plugin\HostedCheckout"/>
+    </type>
+    <type name="KramKit\ShippingPaymentRestrictions\Plugin\ShippingSelection">
+        <arguments>
+            <argument name="carts" xsi:type="object">Magento\Quote\Api\CartRepositoryInterface\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="KramKit\ShippingPaymentRestrictions\Console\Simulate">
+        <arguments>
+            <argument name="simulator" xsi:type="object">KramKit\ShippingPaymentRestrictions\Model\Simulator\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="kramkit_restrictions_simulate" xsi:type="object">KramKit\ShippingPaymentRestrictions\Console\Simulate</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="KramKit\ShippingPaymentRestrictions\Model\QuoteFacts">
+        <arguments>
+            <argument name="stock" xsi:type="object">KramKit\ShippingPaymentRestrictions\Model\StockFacts\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="KramKit\ShippingPaymentRestrictions\Model\CheckoutContext">
+        <arguments>
+            <argument name="sources" xsi:type="object">KramKit\ShippingPaymentRestrictions\Model\SourceForecast\Proxy</argument>
+            <argument name="customers" xsi:type="object">KramKit\ShippingPaymentRestrictions\Model\CustomerFacts\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Paypal\Model\Express\Checkout">
+        <plugin name="kramkit_restrictions_express_start" type="KramKit\ShippingPaymentRestrictions\Plugin\ExpressStart"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote">
+        <plugin name="kramkit_restrictions_express_quote" type="KramKit\ShippingPaymentRestrictions\Plugin\ExpressStart"/>
+    </type>
+    <type name="Magento\PaymentServicesPaypal\Model\SmartButtons\Checkout">
+        <plugin name="kramkit_restrictions_adobe_buttons" type="KramKit\ShippingPaymentRestrictions\Plugin\PaymentServicesStart"/>
+    </type>
+    <type name="Magento\PaymentServicesPaypal\Model\PaymentOrderManagement">
+        <plugin name="kramkit_restrictions_adobe_order" type="KramKit\ShippingPaymentRestrictions\Plugin\PaymentServicesStart"/>
+    </type>
+    <type name="Magento\PaymentServicesPaypal\Helper\OrderHelper">
+        <plugin name="kramkit_restrictions_adobe_reservation" type="KramKit\ShippingPaymentRestrictions\Plugin\PaymentServicesStart"/>
+    </type>
+    <type name="KramKit\Checkout\Model\HostedMethods">
+        <plugin name="kramkit_restrictions_hosted_prepare" type="KramKit\ShippingPaymentRestrictions\Plugin\HostedCheckout"/>
+    </type>
+    <type name="KramKit\ShippingPaymentRestrictions\Model\CustomerFacts">
+        <arguments>
+            <argument name="companyServices" xsi:type="object">KramKit\ShippingPaymentRestrictions\Model\CompanyServiceFactory</argument>
+        </arguments>
+    </type>
+</config>

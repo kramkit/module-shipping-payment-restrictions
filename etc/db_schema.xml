@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="kramkit_restriction_rule" resource="default" engine="innodb" comment="Shipping and Payment Rules">
+        <column xsi:type="int" name="id" unsigned="true" nullable="false" identity="true" comment="Rule ID"/>
+        <column xsi:type="int" name="revision" unsigned="true" nullable="false" comment="Current Revision"/>
+        <column xsi:type="varchar" name="name" length="120" nullable="false" comment="Rule Name"/>
+        <column xsi:type="varchar" name="status" length="8" nullable="false" comment="Rule Status"/>
+        <column xsi:type="smallint" name="priority" unsigned="true" nullable="false" comment="Evaluation Priority"/>
+        <column xsi:type="varchar" name="type" length="8" nullable="false" comment="Rule Type"/>
+        <column xsi:type="mediumtext" name="definition" nullable="false" comment="Rule Configuration JSON"/>
+        <column xsi:type="int" name="admin_id" unsigned="true" nullable="false" comment="Editing Admin ID"/>
+        <column xsi:type="datetime" name="updated_at" nullable="false" comment="Revision Time UTC"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <index referenceId="KRAMKIT_RESTRICTION_RULE_PRIORITY_ID" indexType="btree">
+            <column name="priority"/>
+            <column name="id"/>
+        </index>
+        <index referenceId="KRAMKIT_RESTRICTION_RULE_STATUS_PRIORITY_ID" indexType="btree">
+            <column name="status"/>
+            <column name="priority"/>
+            <column name="id"/>
+        </index>
+    </table>
+    <table name="kramkit_restriction_rule_history" resource="default" engine="innodb" comment="Previous Rule Revisions">
+        <column xsi:type="int" name="id" unsigned="true" nullable="false" comment="Rule ID"/>
+        <column xsi:type="int" name="revision" unsigned="true" nullable="false" comment="Saved Revision"/>
+        <column xsi:type="varchar" name="name" length="120" nullable="false" comment="Rule Name"/>
+        <column xsi:type="varchar" name="status" length="8" nullable="false" comment="Rule Status"/>
+        <column xsi:type="smallint" name="priority" unsigned="true" nullable="false" comment="Evaluation Priority"/>
+        <column xsi:type="varchar" name="type" length="8" nullable="false" comment="Rule Type"/>
+        <column xsi:type="mediumtext" name="definition" nullable="false" comment="Rule Configuration JSON"/>
+        <column xsi:type="int" name="admin_id" unsigned="true" nullable="false" comment="Editing Admin ID"/>
+        <column xsi:type="datetime" name="updated_at" nullable="false" comment="Revision Time UTC"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+            <column name="revision"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_RESTRICTION_RULE_HISTORY_ID_KRAMKIT_RESTRICTION_RULE_ID"
+                    table="kramkit_restriction_rule_history" column="id" referenceTable="kramkit_restriction_rule"
+                    referenceColumn="id" onDelete="CASCADE"/>
+    </table>
+</schema>

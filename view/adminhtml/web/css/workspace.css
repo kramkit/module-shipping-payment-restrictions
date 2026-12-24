@@ -1,0 +1,68 @@
+.kk-restrictions {
+    --ink: #1e3542;
+    --line: #cdd9dc;
+    --control-border: #6a7e88;
+    --accent: #00665c;
+    --soft: #f3f7f8;
+    color: var(--ink);
+    max-width: 1440px;
+    line-height: 1.5;
+    padding-bottom: 4rem;
+}
+.kk-restrictions .kk-workspace[aria-busy=true] { cursor: progress; }
+.kk-restrictions .kk-bar,
+.kk-restrictions .kk-row,
+.kk-restrictions .kk-checks,
+.kk-restrictions .kk-stores,
+.kk-restrictions .kk-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.kk-restrictions .kk-row, .kk-restrictions .kk-filters { align-items: end; margin: 1rem 0; }
+.kk-restrictions .kk-bar { border-bottom: 2px solid var(--ink); padding: .6rem 0 1.6rem; margin-bottom: 1.5rem; }
+.kk-restrictions h2 { margin: 0 auto 0 0; color: var(--ink); font-weight: 600; font-size: 2.1rem; }
+.kk-restrictions h3 { font-size: 1.7rem; font-weight: 600; margin: 1.4rem 0 .8rem; }
+.kk-restrictions h3:first-child { margin-top: 0; }
+.kk-restrictions button { background: white; color: var(--ink); border: 1px solid var(--control-border); padding: .85rem 1.4rem; border-radius: 4px; box-shadow: none; }
+.kk-restrictions button:hover { background: var(--soft); border-color: var(--accent); color: var(--accent); }
+.kk-restrictions button.primary { background: var(--accent); color: white; border-color: var(--accent); }
+.kk-restrictions button.primary:hover { background: #004c44; }
+.kk-restrictions button.kk-link { min-height: 24px; padding: .45rem 0; background: transparent; border: 0; color: #006287; text-align: left; overflow-wrap: anywhere; }
+.kk-restrictions button.kk-danger { margin-left: auto; color: #922c18; }
+.kk-restrictions :focus-visible { outline: 2px solid #006287; outline-offset: 2px; }
+.kk-restrictions .kk-box { background: white; border: 1px solid var(--line); padding: 2rem; margin: 1.6rem 0; border-radius: 6px; }
+.kk-restrictions summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.kk-restrictions .kk-presets,
+.kk-restrictions .kk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.6rem; margin: 1.5rem 0; }
+.kk-restrictions button.kk-preset { text-align: left; padding: 1.6rem; border-left: .35rem solid var(--accent); line-height: 1.5; }
+.kk-restrictions .kk-field { display: grid; gap: .5rem; align-content: start; min-width: 0; margin: 0; }
+.kk-restrictions .kk-field > label { font-weight: 600; font-size: 1.35rem; }
+.kk-restrictions .kk-box > .kk-field { margin: 1.6rem 0; }
+.kk-restrictions input:not([type=checkbox]):not([type=file]), .kk-restrictions select {
+    box-sizing: border-box; display: block; width: 100%; min-width: 0; height: 3.8rem; padding: .6rem 1rem;
+    color: var(--ink); border: 1px solid var(--control-border); border-radius: 3px; background: white; font: inherit;
+}
+.kk-restrictions input[disabled] { opacity: .45; }
+.kk-restrictions .kk-checks label { display: inline-flex; align-items: center; gap: .6rem; min-height: 24px; }
+.kk-restrictions .kk-checks input { margin: 0; accent-color: var(--accent); }
+.kk-restrictions .kk-fieldset { min-width: 0; border: 0; margin: .8rem 0; padding: 0; }
+.kk-restrictions .kk-fieldset > legend { margin-bottom: .4rem; padding: 0; color: var(--ink); font-weight: 600; }
+.kk-restrictions .kk-filters .kk-field:first-child { flex: 1 1 25rem; }
+.kk-restrictions .kk-group { margin: 1rem 0; padding: 1rem 1.6rem; background: var(--soft); border-left: .3rem solid #91bdb5; }
+.kk-restrictions .kk-condition { display: grid; grid-template-columns: 1.4fr 1fr 1.6fr auto; gap: 1rem; align-items: end; margin: 1rem 0; }
+.kk-restrictions small, .kk-restrictions .kk-help { display: block; color: #4d626d; font-size: 1.3rem; margin: .4rem 0; }
+.kk-restrictions .kk-scroll { overflow: auto; }
+.kk-restrictions table { width: 100%; border-collapse: collapse; }
+.kk-restrictions th { background: var(--ink); color: white; font-weight: 600; }
+.kk-restrictions th, .kk-restrictions td { padding: 1.2rem; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+.kk-restrictions td { max-width: 32rem; overflow-wrap: anywhere; }
+.kk-restrictions td .kk-row { margin: 0; }
+.kk-restrictions tr:nth-child(even) { background: var(--soft); }
+.kk-restrictions .kk-empty { background: var(--soft); text-align: center; padding: 3rem; }
+.kk-restrictions .kk-alert:not(:empty), .kk-restrictions p.kk-warn { padding: 1.3rem; margin: 1rem 0; }
+.kk-restrictions .kk-alert, .kk-restrictions .kk-ok, .kk-restrictions .kk-active { background: #e1f4e9; color: #165b40; }
+.kk-restrictions .kk-warn, .kk-restrictions .kk-error { background: #fff0e7; color: #873614; }
+.kk-restrictions .kk-disabled { background: #edf1f3; color: #415564; }
+.kk-restrictions .kk-preview { background: #e6efff; color: #214c96; }
+.kk-restrictions .kk-stores span, .kk-restrictions td > span { display: inline-block; border-radius: 4px; padding: .4rem .8rem; font-weight: 600; font-size: 1.25rem; }
+@media (max-width: 1050px) {
+    .kk-restrictions .kk-condition { grid-template-columns: 1fr 1fr; }
+    .kk-restrictions .kk-box { padding: 1.2rem; }
+}
