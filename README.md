@@ -1,6 +1,6 @@
 # KramKit Shipping and Payment Restrictions
 
-**Version 2.1.0 · Magento 2 · MIT**
+**Version 2.1.1 · Magento 2 · MIT**
 
 Control which shipping and payment methods a shopper can use. In **Marketing → Promotions → Shipping and Payment Restrictions**, start with a sample rule, compare a draft against live checkout and inspect which condition changed the result. The module ships with no rules. All features are included under the MIT license. There is no module subscription, account or remote rules service.
 
@@ -20,6 +20,8 @@ Magento remains responsible for native availability, prices and payment processi
 ## Install on staging
 
 Use the PHP version supported by your store. The package declares PHP 8.2 or later within PHP 8 and Magento Framework 103.0.6 or later within 103. See [Composer requirements](composer.json) for the full list. The compatibility chapter identifies the builds, checkout themes and test coverage for each environment.
+
+**Upgrading from 2.1.0** — The patch separates the request state compatibility contract from its public interface. Existing rules and database schema require no migration. Refresh the module and recompile dependency injection as part of the standard deployment.
 
 **Upgrading from 2.0.x** — No schema changes or rule conversion are required. Keep installed shared dependencies used by other modules. Refresh the module, recompile dependency injection and deploy the affected frontend and Admin assets. Rebuild the RequireJS configuration and the matching script integrity manifests together. Test a change of destination in a fresh checkout session.
 

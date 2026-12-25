@@ -1,5 +1,10 @@
 # Release notes
 
+## 2.1.1
+
+- Move the request state compatibility contract to a separate interface file. Cached services keep Magento's native request reset contract where available and keep their existing reset hook on earlier versions.
+- Add regression checks for the public interface name, reset method signature and the six cached services. Existing rules and database schema require no migration.
+
 ## 2.1.0
 
 - Index exact method codes and prefixes by store, channel and method type. Evaluate shared conditions once per rule and address. Reuse candidate lists when a customer edits the address. Recalculate decisions on every call.
