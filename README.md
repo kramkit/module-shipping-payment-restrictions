@@ -1,5 +1,7 @@
 # KramKit Shipping and Payment Restrictions
 
+> [Guided demo](https://kramkit.com/extensions/shipping-payment-restrictions/#demo) · [Screenshots](https://kramkit.com/extensions/shipping-payment-restrictions/#extension-screenshots-title) · [Installation](https://kramkit.com/extensions/shipping-payment-restrictions/#installation) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/?service=install&module=shipping-payment-restrictions)
+
 **Version 2.1.1 · Magento 2 · MIT**
 
 Control which shipping and payment methods a shopper can use. In **Marketing → Promotions → Shipping and Payment Restrictions**, start with a sample rule, compare a draft against live checkout and inspect which condition changed the result. The module ships with no rules. All features are included under the MIT license. There is no module subscription, account or remote rules service.
