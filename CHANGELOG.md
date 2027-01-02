@@ -1,5 +1,11 @@
 # Release notes
 
+## 2.1.2-rc.1
+
+The simulation command checks the JSON input during the read and rejects local files larger than 300,000 bytes.
+
+Use the normal Magento deployment process and clean the affected caches. Verify this prerelease in staging.
+
 ## 2.1.1
 
 - Move the request state compatibility contract to a separate interface file. Cached services keep Magento's native request reset contract where available and keep their existing reset hook on earlier versions.
