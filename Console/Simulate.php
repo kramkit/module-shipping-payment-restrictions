@@ -16,6 +16,8 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 class Simulate extends Command
 {
+    private const MAX_BYTES = 300000;
+
     public function __construct(private readonly Simulator $simulator, private readonly State $state)
     {
         parent::__construct();
@@ -68,10 +70,14 @@ class Simulate extends Command
 
     private function read(string $file): array
     {
-        if (!stream_is_local($file) || !is_file($file) || !is_readable($file) || filesize($file) > 300000) {
+        if (!stream_is_local($file) || !is_file($file) || !is_readable($file)) {
             throw new \InvalidArgumentException('Provide a readable local JSON file up to 300 KB.');
         }
-        $data = json_decode((string)file_get_contents($file), true, 16, JSON_THROW_ON_ERROR);
+        $json = @file_get_contents($file, false, null, 0, self::MAX_BYTES + 1);
+        if ($json === false || strlen($json) > self::MAX_BYTES) {
+            throw new \InvalidArgumentException('Provide a readable local JSON file up to 300 KB.');
+        }
+        $data = json_decode($json, true, 16, JSON_THROW_ON_ERROR);
         if (!is_array($data) || array_is_list($data)) {
             throw new \InvalidArgumentException('Provide one JSON object per file.');
         }
